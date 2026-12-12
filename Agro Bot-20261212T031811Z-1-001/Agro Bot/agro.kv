@@ -1,0 +1,319 @@
+<AgroLayout>:
+
+    MDBottomNavigation:
+        panel_color: "#f5f5f5"
+        selected_color: "#2e7d32"
+        text_color_active: "#2e7d32"
+
+        MDBottomNavigationItem:
+            name: "dashboard"
+            text: "Dashboard"
+            icon: "home"
+
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: "16dp"
+                spacing: "12dp"
+
+                MDLabel:
+                    text: "Agro AI"
+                    font_style: "H4"
+                    bold: True
+                    theme_text_color: "Custom"
+                    text_color: "#2e7d32"
+                    size_hint_y: None
+                    height: "48dp"
+
+                MDLabel:
+                    text: root.connection_status
+                    font_style: "Caption"
+                    theme_text_color: "Custom"
+                    text_color: "#757575"
+                    size_hint_y: None
+                    height: "24dp"
+
+                ScrollView:
+                    do_scroll_x: False
+
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        spacing: "12dp"
+                        adaptive_height: True
+
+                        MDBoxLayout:
+                            orientation: "horizontal"
+                            spacing: "10dp"
+                            adaptive_height: True
+
+                            MDCard:
+                                orientation: "vertical"
+                                padding: "14dp"
+                                spacing: "6dp"
+                                radius: [18]
+                                elevation: 2
+                                size_hint_x: 1
+                                size_hint_y: None
+                                height: "120dp"
+
+                                MDIcon:
+                                    icon: "thermometer"
+                                    theme_icon_color: "Custom"
+                                    icon_color: "#ef6c00"
+                                    size_hint_y: None
+                                    height: "28dp"
+
+                                MDLabel:
+                                    text: "Temperature"
+                                    font_style: "Caption"
+                                    theme_text_color: "Custom"
+                                    text_color: "#757575"
+                                    size_hint_y: None
+                                    height: "20dp"
+
+                                MDLabel:
+                                    text: root.temperature
+                                    font_style: "H5"
+                                    bold: True
+                                    theme_text_color: "Custom"
+                                    text_color: "#212121"
+
+                            MDCard:
+                                orientation: "vertical"
+                                padding: "14dp"
+                                spacing: "6dp"
+                                radius: [18]
+                                elevation: 2
+                                size_hint_x: 1
+                                size_hint_y: None
+                                height: "120dp"
+
+                                MDIcon:
+                                    icon: "water"
+                                    theme_icon_color: "Custom"
+                                    icon_color: "#0277bd"
+                                    size_hint_y: None
+                                    height: "28dp"
+
+                                MDLabel:
+                                    text: "Humidity"
+                                    font_style: "Caption"
+                                    theme_text_color: "Custom"
+                                    text_color: "#757575"
+                                    size_hint_y: None
+                                    height: "20dp"
+
+                                MDLabel:
+                                    text: root.humidity
+                                    font_style: "H5"
+                                    bold: True
+                                    theme_text_color: "Custom"
+                                    text_color: "#212121"
+
+                            MDCard:
+                                orientation: "vertical"
+                                padding: "14dp"
+                                spacing: "6dp"
+                                radius: [18]
+                                elevation: 2
+                                size_hint_x: 1
+                                size_hint_y: None
+                                height: "120dp"
+
+                                MDIcon:
+                                    icon: "sprout"
+                                    theme_icon_color: "Custom"
+                                    icon_color: "#2e7d32"
+                                    size_hint_y: None
+                                    height: "28dp"
+
+                                MDLabel:
+                                    text: "Soil Moisture"
+                                    font_style: "Caption"
+                                    theme_text_color: "Custom"
+                                    text_color: "#757575"
+                                    size_hint_y: None
+                                    height: "20dp"
+
+                                MDLabel:
+                                    text: root.soil_moisture
+                                    font_style: "H5"
+                                    bold: True
+                                    theme_text_color: "Custom"
+                                    text_color: "#212121"
+
+                        MDCard:
+                            orientation: "vertical"
+                            padding: "16dp"
+                            spacing: "10dp"
+                            radius: [18]
+                            elevation: 2
+                            size_hint_y: None
+                            height: "170dp"
+
+                            MDLabel:
+                                text: "AI Recommendation"
+                                bold: True
+                                font_style: "H6"
+                                theme_text_color: "Custom"
+                                text_color: "#2e7d32"
+                                size_hint_y: None
+                                height: "30dp"
+
+                            MDLabel:
+                                text: root.ai_answer
+                                font_style: "Body1"
+                                theme_text_color: "Custom"
+                                text_color: "#424242"
+
+                        MDRaisedButton:
+                            text: "Refresh Sensors"
+                            size_hint_x: 1
+                            size_hint_y: None
+                            height: "48dp"
+                            md_bg_color: "#2e7d32"
+                            on_release: root.refresh_sensor_data()
+
+        MDBottomNavigationItem:
+            name: "assistant"
+            text: "AI"
+            icon: "robot"
+
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: "16dp"
+                spacing: "12dp"
+
+                MDLabel:
+                    text: "Ask Agro AI"
+                    font_style: "H5"
+                    bold: True
+                    theme_text_color: "Custom"
+                    text_color: "#2e7d32"
+                    size_hint_y: None
+                    height: "42dp"
+
+                MDTextField:
+                    id: question_input
+                    hint_text: "Ask about irrigation, fertilizer, pests, or crop care"
+                    mode: "fill"
+                    multiline: True
+                    size_hint_y: None
+                    height: "130dp"
+
+                MDRaisedButton:
+                    text: "Ask AI"
+                    size_hint_x: 1
+                    size_hint_y: None
+                    height: "48dp"
+                    md_bg_color: "#2e7d32"
+                    on_release: root.ask_ai()
+
+                ScrollView:
+                    do_scroll_x: False
+
+                    MDLabel:
+                        text: root.ai_answer
+                        font_style: "Body1"
+                        theme_text_color: "Custom"
+                        text_color: "#424242"
+
+        MDBottomNavigationItem:
+            name: "controls"
+            text: "Controls"
+            icon: "cog"
+
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: "16dp"
+                spacing: "16dp"
+
+                MDLabel:
+                    text: "Device Controls"
+                    font_style: "H5"
+                    bold: True
+                    theme_text_color: "Custom"
+                    text_color: "#2e7d32"
+                    size_hint_y: None
+                    height: "42dp"
+
+                MDCard:
+                    orientation: "horizontal"
+                    padding: "16dp"
+                    spacing: "12dp"
+                    radius: [18]
+                    elevation: 2
+                    size_hint_y: None
+                    height: "90dp"
+
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        size_hint_x: 1
+
+                        MDLabel:
+                            text: "Water Pump"
+                            bold: True
+                            theme_text_color: "Custom"
+                            text_color: "#212121"
+
+                        MDLabel:
+                            text: "Irrigation control"
+                            font_style: "Caption"
+                            theme_text_color: "Custom"
+                            text_color: "#757575"
+
+                    MDSwitch:
+                        id: pump_switch
+                        active: root.pump_on
+                        on_active: root.toggle_pump()
+
+                MDCard:
+                    orientation: "horizontal"
+                    padding: "16dp"
+                    spacing: "12dp"
+                    radius: [18]
+                    elevation: 2
+                    size_hint_y: None
+                    height: "90dp"
+
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        size_hint_x: 1
+
+                        MDLabel:
+                            text: "Ventilation Fan"
+                            bold: True
+                            theme_text_color: "Custom"
+                            text_color: "#212121"
+
+                        MDLabel:
+                            text: "Temperature control"
+                            font_style: "Caption"
+                            theme_text_color: "Custom"
+                            text_color: "#757575"
+
+                    MDSwitch:
+                        id: fan_switch
+                        active: root.fan_on
+                        on_active: root.toggle_fan()
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: "16dp"
+                    spacing: "8dp"
+                    radius: [18]
+                    elevation: 2
+                    adaptive_height: True
+
+                    MDLabel:
+                        text: "Safety Notice"
+                        bold: True
+                        theme_text_color: "Custom"
+                        text_color: "#c62828"
+                        size_hint_y: None
+                        height: "28dp"
+
+                    MDLabel:
+                        text: "AI recommendations are suggestions only. The ESP32 must validate sensor limits before activating pumps or fans."
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: "#616161"
